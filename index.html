@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МСС — Смысловые сайты для твёрдого бизнеса | Юлия</title>
+<meta name="description" content="Делаем сайты, которые не просто продают, а делают ваш бизнес единственным выбором. Смыслы, манифест, инженерный подход. От 120 000 ₽.">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --border: #262626;
+    --text: #b0b0b0;
+    --text-light: #e0e0e0;
+    --accent: #c9a96e;
+    --accent-dim: #8a6d3b;
+    --danger: #a08060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  /* TYPOGRAPHY */
+  h1, h2, h3 { color: var(--text-light); font-weight: 500; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 24px; }
+  h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .accent { color: var(--accent); }
+  .text-dim { color: var(--text); opacity: 0.7; font-size: 0.95rem; }
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background: var(--accent);
+    color: #0d0d0d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { background: #d4b87a; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 12px 32px;
+    font-weight: 500;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: rgba(201,169,110,0.05); }
+  /* SECTIONS */
+  section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  .hero { padding: 100px 0 80px; border-bottom: none; }
+  .hero p { font-size: 1.15rem; margin: 20px 0 32px; color: var(--text); max-width: 540px; }
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+  }
+  .card h4 { color: var(--text-light); font-weight: 500; margin-bottom: 8px; font-size: 1rem; }
+  .card p { font-size: 0.9rem; opacity: 0.8; }
+  .card .icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+  /* PRICING */
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .pricing-card.featured { border-color: var(--accent); }
+  .pricing-card .price { font-size: 2.2rem; color: var(--text-light); font-weight: 500; margin: 12px 0 4px; }
+  .pricing-card .price span { font-size: 1rem; color: var(--text); }
+  .pricing-card ul { list-style: none; margin: 20px 0 28px; flex-grow: 1; }
+  .pricing-card ul li { padding: 6px 0; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .pricing-card ul li::before { content: '— '; color: var(--accent); }
+  /* STEPS */
+  .step { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 32px; }
+  .step-num {
+    font-size: 3rem;
+    color: var(--accent);
+    font-weight: 300;
+    line-height: 1;
+    min-width: 60px;
+  }
+  .step-content h4 { color: var(--text-light); font-weight: 500; margin-bottom: 4px; }
+  /* FAQ */
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  details summary {
+    color: var(--text-light);
+    font-weight: 500;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details summary::after { content: '+'; font-size: 1.3rem; color: var(--accent); }
+  details[open] summary::after { content: '−'; }
+  details p { margin-top: 12px; font-size: 0.9rem; opacity: 0.8; }
+  /* FORM */
+  .form-group { margin-bottom: 16px; }
+  input, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  /* FOOTER */
+  footer { padding: 40px 0; text-align: center; font-size: 0.85rem; opacity: 0.5; }
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .hero { padding: 64px 0 48px; }
+  }
+  /* MANIFEST BLOCK */
+  .manifest-block { border-left: 2px solid var(--accent); padding-left: 20px; margin-bottom: 24px; }
+  .manifest-block p { font-style: italic; }
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: rgba(201,169,110,0.1);
+    color: var(--accent);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="badge">МСС • Основатель Юлия</span>
+    <h1>Ваш сайт есть.<br>А <span class="accent">смысла</span> в нём нет.<br>Мы это исправим.</h1>
+    <p>Делаем сайты, которые не просто «продают», а делают ваш бизнес единственным выбором. Даже если вокруг демпингуют.</p>
+    <a href="#contact" class="btn">Узнать свою уникальность</a>
+    <a href="#method" style="margin-left: 16px; color: var(--text); font-size: 0.9rem;">Как это работает ↓</a>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <h2>Почему «красивый сайт» <span class="accent">не даёт вам денег</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="icon">🧬</span>
+        <h4>Сайт без ДНК</h4>
+        <p>Уберите логотип — и непонятно, чей это сайт. Клиент не видит разницы и уходит туда, где дешевле.</p>
+      </div>
+      <div class="card">
+        <span class="icon">📄</span>
+        <h4>Тексты-пустышки</h4>
+        <p>«Индивидуальный подход», «качество и сервис» — это пишут все. Ваши реальные преимущества спрятаны.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🎯</span>
+        <h4>Нет стратегии убеждения</h4>
+        <p>Сайт не отвечает на вопрос: «Почему именно вы?» Клиент сравнивает по цене и выбирает не вас.</p>
+      </div>
+      <div class="card">
+        <span class="icon">💰</span>
+        <h4>Деньги в никуда</h4>
+        <p>Вы заплатили за дизайн и вёрстку, но не за систему, которая ведёт клиента от сомнения к заявке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="container">
+    <h2>Мы не делаем сайты.<br>Мы <span class="accent">находим ваш смысл</span> и упаковываем в актив</h2>
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Находим ДНК вашего бизнеса</h4>
+        <p>Задаём вопросы, на которые вы, возможно, не отвечали себе раньше. Формулируем манифест — внутренний закон, по которому живёт ваш бизнес. Это не «слоган», это фундамент всего.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>Превращаем смысл в тексты и логику</h4>
+        <p>Каждый блок сайта — смысловой аргумент, который бьёт точно в сомнения клиента. Никаких «продающих текстов» — только честная ясность, которая ведёт к действию.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Собираем сайт как инженерный механизм</h4>
+        <p>Дизайн как атмосфера вашего превосходства. Скорость, адаптация, SEO-фундамент. Ничего лишнего. Всё работает на результат.</p>
+      </div>
+    </div>
+    <p style="margin-top: 32px; font-size: 0.9rem; color: var(--accent);">
+      ⚡ Всю работу веду лично я, Юлия. Моя команда — нейросети под моим управлением: аналитик, копирайтер, SEO-специалист. Скорость агентства — ответственность одного человека.
+    </p>
+  </div>
+</section>
+
+<!-- NICHE -->
+<section>
+  <div class="container">
+    <h2>Работаем с <span class="accent">твёрдым бизнесом</span></h2>
+    <p style="margin-bottom: 24px;">Не инфобизнес. Реальные производства, услуги, медицина — бизнес, за которым стоят люди, труд и репутация.</p>
+    <div class="grid-3" style="gap: 12px;">
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">🦷 Стоматологии</span>
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">🏭 Заводы</span>
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">🏗️ Кровля и стройка</span>
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">🏥 Медцентры</span>
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">🍽️ Рестораны</span>
+      <span style="padding: 12px; background:var(--surface); text-align:center; font-size:0.9rem;">⚖️ Юрфирмы</span>
+    </div>
+    <p class="text-dim" style="margin-top: 16px;">+ Другой твёрдый бизнес — обсудим.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="container">
+    <h2>С чего <span class="accent">начнём</span></h2>
+    <div class="grid-2">
+      <!-- Диагностика -->
+      <div class="pricing-card">
+        <h4>Смысловая диагностика</h4>
+        <div class="price">25 000 <span>₽</span></div>
+        <p class="text-dim">Вход в вашу уникальность</p>
+        <ul>
+          <li>Глубинный аудит ниши и сайта</li>
+          <li>Поиск 1–2 ключевых смыслов</li>
+          <li>Личный созвон-разбор с Юлией</li>
+          <li>Документ: смыслы и манифест</li>
+        </ul>
+        <a href="#contact" class="btn-ghost">Начать</a>
+      </div>
+      <!-- Основной -->
+      <div class="pricing-card featured">
+        <h4>Сайт как оружие</h4>
+        <div class="price">120 000 <span>₽</span></div>
+        <p class="text-dim">Стратегия + реализация</p>
+        <ul>
+          <li>Всё из диагностики</li>
+          <li>Манифест бренда и ценности</li>
+          <li>Продающий лендинг на смыслах</li>
+          <li>Тексты, рождённые из манифеста</li>
+          <li>Дизайн в атмосфере бренда</li>
+          <li>Адаптация, SEO-база, форма связи</li>
+          <li>Правки до полного одобрения</li>
+        </ul>
+        <a href="#contact" class="btn">Начать</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 20px; font-size:0.9rem;">
+      <a href="#contact" style="color:var(--accent);">Тариф «ДНК под ключ» за 180 000 ₽</a> — обсудим лично. Для тех, кому нужна полная стратегия коммуникации.
+    </p>
+  </div>
+</section>
+
+<!-- MANIFEST -->
+<section>
+  <div class="container">
+    <h2>Принципы, в которые <span class="accent">мы верим</span></h2>
+    <div class="manifest-block">
+      <h4>Сначала суть — потом форма</h4>
+      <p>Мы не начинаем с дизайна. Мы начинаем с вопроса «зачем». Сайт — лишь носитель смысла, а не наоборот.</p>
+    </div>
+    <div class="manifest-block">
+      <h4>Технологии как команда</h4>
+      <p>Под моим управлением работают ИИ-инструменты. Это даёт вам скорость агентства и персональную ответственность одного человека.</p>
+    </div>
+    <div class="manifest-block">
+      <h4>Спокойная уверенность</h4>
+      <p>Без крикливых обещаний. Мы переводим ваш профессионализм на язык, понятный клиенту. Ясность ведёт к действию.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <h2>Вопросы и <span class="accent">ответы</span></h2>
+    <details>
+      <summary>Зачем мне манифест, если мне нужны заявки?</summary>
+      <p>Манифест — это ответ на вопрос «Почему вы?». Без него все тексты разрознены. С ним — каждый блок сайта говорит одним голосом. Клиент чувствует целостность и выбирает вас без колебаний. Заявки — следствие этой ясности.</p>
+    </details>
+    <details>
+      <summary>Чем вы лучше веб-дизайнера за 30 тысяч?</summary>
+      <p>Веб-дизайнер рисует картинку и верстает. Я нахожу вашу суть и делаю так, чтобы клиент видел: вы — единственный выбор. Это разница между «сайт есть» и «сайт продаёт ваше превосходство».</p>
+    </details>
+    <details>
+      <summary>Что вам нужно от меня для старта?</summary>
+      <p>Логотип (если есть), фотографии и 30–40 минут на интервью. Я задаю вопросы, на которые вы, возможно, не отвечали себе раньше. Никаких громоздких брифов.</p>
+    </details>
+    <details>
+      <summary>Какие гарантии?</summary>
+      <p>Я работаю до вашего полного одобрения. Финальный платёж — после того, как вы скажете «принято». Работаю по договору. Предоплата 50%.</p>
+    </details>
+    <details>
+      <summary>Почему это стоит 120 000, а не 45 000?</summary>
+      <p>За 45 000 вы получаете сайт. За 120 000 вы получаете систему убеждения, которая делает ваш бизнес дороже в глазах клиентов. Это не расходы на сайт — это инвестиция в позиционирование, которая окупается с первых заявок.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Обсудим <span class="accent">ваш проект</span></h2>
+    <p style="margin-bottom: 28px;">Напишите мне лично. Я задам 3 вопроса, которые помогут понять, есть ли у вашего бизнеса характер. Это не бриф. Это начало поиска вашего превосходства.</p>
+    <div style="margin-bottom: 32px;">
+      <p><strong>Telegram:</strong> <a href="https://t.me/+79235703335" style="color:var(--accent);">+7 923 570-33-35</a></p>
+      <p><strong>Телефон:</strong> +7 923 570-33-35</p>
+    </div>
+    <form action="#" method="POST" style="max-width: 480px;">
+      <div class="form-group"><input type="text" name="name" placeholder="Ваше имя" required></div>
+      <div class="form-group"><input type="tel" name="phone" placeholder="Телефон или Telegram" required></div>
+      <div class="form-group"><textarea name="message" rows="3" placeholder="Коротко о бизнесе и задаче"></textarea></div>
+      <button type="submit" class="btn">Отправить</button>
+    </form>
+    <p style="margin-top: 20px; font-style: italic; color: var(--accent);">
+      «У каждого бизнеса есть ДНК. Его нельзя придумать — его можно только найти. Я нахожу его и упаковываю в сайт, который говорит с клиентом на одном языке».<br>— Юлия, основатель МСС
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    МСС • Смысловые сайты для твёрдого бизнеса • Основатель Юлия<br>
+    Работаем по всей России. Всё онлайн.
+  </div>
+</footer>
+
+</body>
+</html>
